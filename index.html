@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il compleanno di Bianca</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="C’è una lettera per te!">
+<meta property="og:description" content="Tocca per aprire la busta: Bianca ti invita al suo compleanno.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#171e49">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:dark;background:#1b2352;color:#fff6df;font:500 18px/1.4 Fredoka,system-ui,sans-serif;overflow:hidden}
+#stage{position:relative;height:100%;overflow:hidden;background:linear-gradient(#171e49,#34428a)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+#sky circle{animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+#closed{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+#closed p{margin:0;font-size:20px;transition:opacity .3s}
+#closed .big{padding:0 16px;text-wrap:balance;overflow-wrap:anywhere;font:400 clamp(34px,10vw,52px)/1.05 'Berkshire Swash',Georgia,serif;color:#ffd466}
+.go p{opacity:0}
+#env{position:relative;width:min(84vw,430px);aspect-ratio:3/2;padding:0;border:0;background:none;cursor:pointer;perspective:1100px;font:inherit;color:inherit;animation:bob 2.4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.go #env{animation:none;cursor:default}
+#env:focus-visible{outline:4px solid #ffd466;outline-offset:10px;border-radius:12px}
+@keyframes bob{0%,100%{transform:rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+#env>*{position:absolute;display:block}
+.back{inset:0;border-radius:12px;background:#8f1a1a}
+.slot{left:6%;right:6%;bottom:2%;height:400%;overflow:hidden;z-index:1;pointer-events:none}
+.slot #card{position:absolute;left:0;top:76.5%;width:100%}
+.front{inset:0;width:100%;height:100%;z-index:2}
+.flap{left:0;top:0;width:100%;height:62%;z-index:3;transform-origin:50% 0}
+.flap svg{display:block;width:100%;height:100%}
+.seal{left:50%;top:60%;width:23%;aspect-ratio:1;margin:-11.5% 0 0 -11.5%;z-index:4}
+#card{display:block;border-radius:14px;overflow:hidden;background:#26306b}
+#card svg{display:block;width:100%;height:auto}
+#open{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.done #open{display:flex}.done #closed{display:none}
+#open #card{width:min(94vw,calc((100dvh - 80px)*.6136));flex:none;box-shadow:0 14px 40px #0c113499}
+nav{display:flex;gap:10px}
+nav a,nav button{display:grid;place-items:center;min-height:44px;padding:0 20px;border:0;border-radius:22px;font:600 16px Fredoka,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#ffd466;color:#26306b}
+nav button{background:#4a5aa8;color:#fff6df}
+nav :focus-visible{outline:3px solid #fff6df;outline-offset:3px}
+.bit{position:absolute;left:50%;top:45%;z-index:9;pointer-events:none}
+/* la scena si anima solo a lettera aperta */
+#card text{font-family:Fredoka,system-ui,sans-serif;text-anchor:middle}
+#card .sw{font-family:'Berkshire Swash',Georgia,serif}
+.done .car{animation:car 2.6s cubic-bezier(.2,.7,.3,1) both}
+@keyframes car{from{transform:translateX(-520px)}}
+.done .wh{transform-box:fill-box;transform-origin:center;animation:wh 2.6s cubic-bezier(.2,.7,.3,1) both}
+@keyframes wh{from{transform:rotate(-560deg)}}
+.done .wand{transform-origin:310px 750px;animation:wand 1.8s ease-in-out infinite alternate}
+@keyframes wand{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.done .dust,.done .stars{animation:tw 1.2s ease-in-out infinite alternate}
+.done .flags path{transform-box:fill-box;transform-origin:0 50%;animation:fl .9s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scaleX(1) skewY(-5deg)}to{transform:scaleX(.72) skewY(7deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+<svg id="sky" aria-hidden="true"></svg>
+<div id="closed">
+<p class="big" id="hello">C’è una lettera per te!</p>
+<button id="env" type="button" aria-label="Apri la lettera">
+<span class="back"></span>
+<span class="slot"><span id="card"><svg viewBox="0 0 1080 1760">
+<g class="stars" fill="#ffd466">
+<path d="M110 90l9 27 27 9-27 9-9 27-9-27-27-9 27-9z"></path>
+<path d="M968 150l11 33 33 11-33 11-11 33-11-33-33-11 33-11z"></path>
+<path d="M84 430l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"></path>
+<path d="M1000 480l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"></path>
+<path d="M480 610l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"></path>
+<circle cx="170" cy="190" r="5"></circle><circle cx="860" cy="80" r="5"></circle><circle cx="60" cy="270" r="4"></circle><circle cx="1020" cy="350" r="5"></circle><circle cx="560" cy="540" r="4"></circle><circle cx="70" cy="640" r="5"></circle><circle cx="1010" cy="690" r="4"></circle><circle cx="450" cy="780" r="4"></circle>
+</g>
+<path d="M0 1010Q260 900 560 1000T1080 960V1300H0z" fill="#3b4a94"></path>
+<g transform="translate(0 50)">
+<g stroke="#d99a22" stroke-width="3">
+<g fill="#ffc94a">
+<rect x="604" y="800" width="32" height="160" rx="5"></rect><rect x="792" y="790" width="32" height="160" rx="5"></rect>
+<rect x="532" y="700" width="34" height="260" rx="5"></rect><rect x="668" y="600" width="35" height="360" rx="5"></rect><rect x="740" y="600" width="35" height="360" rx="5"></rect><rect x="884" y="680" width="34" height="260" rx="5"></rect>
+</g>
+<g fill="#ffdc7d">
+<rect x="568" y="700" width="34" height="260" rx="5"></rect><rect x="636" y="830" width="32" height="130" rx="5"></rect><rect x="704" y="600" width="35" height="360" rx="5"></rect><rect x="848" y="680" width="34" height="260" rx="5"></rect><rect x="776" y="830" width="20" height="120" rx="5"></rect><rect x="822" y="820" width="26" height="130" rx="5"></rect>
+</g>
+</g>
+<g fill="none" stroke="#fff6df" stroke-width="5"><path d="M567 612V570M722 482V432M883 592V550"></path></g>
+<g class="flags" fill="#7fd0c0"><path d="M567 570l40 13-40 13z"></path><path d="M722 432l50 16-50 16z"></path><path d="M883 550l40 13-40 13z"></path></g>
+<g fill="#e4524a"><path d="M567 606Q580 670 620 706Q606 726 593 706Q580 730 567 708Q554 730 541 706Q528 726 514 706Q554 670 567 606z"></path><path d="M722 474Q738 560 796 606Q780 632 759 608Q741 640 722 610Q703 640 685 608Q664 632 648 606Q706 560 722 474z"></path><path d="M883 586Q896 650 936 686Q922 706 909 686Q896 710 883 688Q870 710 857 686Q844 706 830 686Q870 650 883 586z"></path></g>
+<g fill="#26306b"><path d="M702 730v-34a20 20 0 0 1 40 0v34z"></path><path d="M552 800v-24a15 15 0 0 1 30 0v24z"></path><path d="M868 780v-24a15 15 0 0 1 30 0v24z"></path></g>
+<path d="M506 860Q722 960 938 860L904 1120H540z" fill="#d62f2a"></path>
+<path d="M506 860Q722 960 938 860L934 890Q722 990 510 890z" fill="#f0574c"></path>
+<path d="M662 1120v-74a60 60 0 0 1 120 0v74z" fill="#7d1626"></path>
+<path d="M722 988v132" stroke="#d62f2a" stroke-width="5"></path><g fill="#ffd466"><circle cx="706" cy="1060" r="7"></circle><circle cx="738" cy="1060" r="7"></circle></g>
+<g fill="#fff6df"><path d="M584 1040v-24a16 16 0 0 1 32 0v24z"></path><path d="M828 1040v-24a16 16 0 0 1 32 0v24z"></path></g>
+</g>
+<g class="wand"><g transform="translate(24 -84) rotate(38 350 660)"><rect x="338" y="670" width="24" height="150" rx="5" fill="#ffc94a" stroke="#d99a22" stroke-width="3"></rect><path d="M350 588l17 36 39 5-29 27 8 39-35-19-35 19 8-39-29-27 39-5z" fill="#fff6df"></path></g></g>
+<g class="dust" fill="#fff6df"><circle cx="318" cy="530" r="6"></circle><circle cx="274" cy="566" r="7"></circle><circle cx="236" cy="612" r="6"></circle><circle cx="204" cy="662" r="5"></circle><circle cx="262" cy="640" r="4"></circle></g>
+<path d="M0 1160Q280 1090 560 1140T1080 1120V1760H0z" fill="#fff3d6"></path>
+<g class="car">
+<path d="M392 1010q50 4 62-34q6-22-14-26" fill="none" stroke="#ffd466" stroke-width="9" stroke-linecap="round"></path>
+<path d="M86 1010h308q4 62-54 62H140q-58 0-54-62z" fill="#e5a04c"></path>
+<rect x="74" y="970" width="332" height="46" rx="23" fill="#7a4028"></rect>
+<path d="M78 958h324l-46 14-30 34-34-34z" fill="#ffd04f"></path>
+<rect x="72" y="930" width="336" height="30" rx="14" fill="#7cc25a"></rect>
+<path d="M66 946q20-20 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 30 0q4 26-20 26-20 0-30-10-20 20-40 0-20 20-40 0-20 20-40 0-20 20-40 0-20 20-40 0-20 20-40 0-14 12-32 10-32-2-28-26z" fill="#7cc25a"></path>
+<path d="M78 938q0-148 162-148t162 148q0 8-10 8H88q-10 0-10-8z" fill="#efb05c"></path>
+<g fill="#fff3d6"><ellipse cx="140" cy="860" rx="9" ry="5" transform="rotate(-40 140 860)"></ellipse><ellipse cx="172" cy="824" rx="9" ry="5" transform="rotate(-25 172 824)"></ellipse><ellipse cx="310" cy="826" rx="9" ry="5" transform="rotate(25 310 826)"></ellipse><ellipse cx="344" cy="864" rx="9" ry="5" transform="rotate(40 344 864)"></ellipse><ellipse cx="122" cy="908" rx="9" ry="5"></ellipse><ellipse cx="362" cy="910" rx="9" ry="5"></ellipse></g>
+<path d="M196 946v-56a44 44 0 0 1 88 0v56z" fill="#26306b" stroke="#fff3d6" stroke-width="8"></path>
+<path d="M200 888q34 8 38-38M280 888q-34 8-38-38" fill="none" stroke="#f497b8" stroke-width="12" stroke-linecap="round"></path>
+<path d="M196 792l-10-58 30 24 24-38 24 38 30-24-10 58z" fill="#ffd466" stroke="#d99a22" stroke-width="3"></path>
+<g fill="#e4524a"><circle cx="240" cy="774" r="7"></circle><circle cx="214" cy="776" r="5"></circle><circle cx="266" cy="776" r="5"></circle></g>
+<g transform="translate(148 1086)"><g class="wh"><circle r="54" fill="#d23f38"></circle><circle r="43" fill="#f27a68"></circle><path d="M0-43V43M-37-21L37 21M-37 21L37-21" stroke="#d23f38" stroke-width="9"></path><circle r="11" fill="#ffd466"></circle></g></g>
+<g transform="translate(332 1086)"><g class="wh"><circle r="54" fill="#d23f38"></circle><circle r="43" fill="#f27a68"></circle><path d="M0-43V43M-37-21L37 21M-37 21L37-21" stroke="#d23f38" stroke-width="9"></path><circle r="11" fill="#ffd466"></circle></g></g>
+</g>
+<text x="540" y="126" font-size="46" font-weight="500" fill="#fff6df">C’era una volta… il compleanno di</text>
+<text x="540" y="372" class="sw" font-size="260" fill="#ffd466">Bianca</text>
+<text x="540" y="1252" font-size="70" font-weight="700" fill="#b5322a">Giovedì 7 gennaio, ore 17</text>
+<rect x="244" y="1284" width="592" height="80" rx="40" fill="#8a3f73"></rect>
+<text x="540" y="1341" font-size="48" font-weight="600" fill="#fff6df">Merenda e animazione</text>
+<text x="540" y="1448" font-size="54" font-weight="600" fill="#26306b">McDonald’s del Roma Outlet Village</text>
+<text x="540" y="1520" font-size="43" font-weight="500" fill="#26306b">Autostrada A1, uscita Ponzano Romano</text>
+<text x="540" y="1640" class="sw" id="bye" font-size="64" fill="#8a3f73">È gradita la tua presenza!</text>
+</svg></span></span>
+<svg class="front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L150 122 300 12V188a12 12 0 0 1-12 12H12a12 12 0 0 1-12-12z" fill="#d62f2a"/><path d="M4 197L122 101a44 44 0 0 1 56 0L296 197q-3 3-8 3H12q-5 0-8-3z" fill="#ea4a40"/></svg>
+<span class="flap"><svg viewBox="0 0 300 124" preserveAspectRatio="none" aria-hidden="true"><path d="M12 0H288Q306 4 294 16L166 118Q150 130 134 118L6 16Q-6 4 12 0z" fill="#a11c1c"/><path d="M12 0H288Q306 4 294 16L166 112Q150 124 134 112L6 16Q-6 4 12 0z" fill="#c42723"/></svg></span>
+<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3q12-3 19 7 14 0 18 13 11 8 8 21 6 13-4 23-1 14-15 18-9 11-22 8-13 6-23-3-14 0-19-13Q0 69 4 56-3 43 7 33 7 19 20 14 29 3 41 6z" fill="#f0ae2c"/><circle cx="50" cy="50" r="34" fill="#ffd466"/><path d="M29 65L24 36l15 11 11-19 11 19 15-11-5 29z" fill="#c42723"/></svg>
+</button>
+<p>Tocca la busta per aprirla</p>
+</div>
+<div id="open"><nav>
+<a href="https://www.google.com/maps/search/?api=1&query=Roma+Outlet+Village+Piazza+Felice+Abballe+1+Sant%27Oreste" target="_blank" rel="noopener">Come arrivare</a>
+<button id="again" type="button">Richiudi la busta</button>
+</nav></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),stage=$('#stage'),closed=$('#closed'),open=$('#open'),env=$('#env'),card=$('#card'),slot=$('.slot'),flap=$('.flap'),seal=$('.seal');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+$('#sky').innerHTML=Array.from({length:46},(_,i)=>`<circle cx="${(i*61.8)%100}%" cy="${(i*37.7+i*i*3)%100}%" r="${1+i%3*.8}" fill="#ffe7a3" style="animation-delay:${-(i%7)*.6}s"/>`).join('');
+// nome del bambino dal link: …/#per=Marco
+const nome=()=>{let n='';try{n=new URLSearchParams(location.hash.slice(1)).get('per')||''}catch{}
+ n=n.replace(/\s+/g,' ').trim().slice(0,40);
+ $('#hello').textContent=n?`C’è una lettera per ${n}!`:'C’è una lettera per te!';
+ const t=$('#bye');t.textContent=n?`${n}, è gradita la tua presenza!`:'È gradita la tua presenza!';
+ const fit=()=>{t.setAttribute('font-size',64);const w=t.getComputedTextLength();if(w>960)t.setAttribute('font-size',Math.floor(64*960/w))};
+ fit();document.fonts?.ready.then(fit)};
+nome();addEventListener('hashchange',nome);
+let busy=false,live=[];
+const go=(el,frames,o)=>{const a=el.animate(frames,{fill:'forwards',easing:'ease-in-out',...o});live.push(a);return a.finished};
+const burst=()=>{for(let i=0;i<34;i++){
+ const b=document.createElement('i'),fry=i%2;b.className='bit';
+ b.style.cssText=fry?'width:9px;height:44px;border-radius:3px;background:#ffc94a':`width:20px;height:20px;background:${['#fff6df','#f497b8','#7fd0c0'][i%3]};clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)`;
+ stage.append(b);
+ const a=i/34*Math.PI*2,r=140+Math.random()*220,x=Math.cos(a)*r,y=Math.sin(a)*r-90,t=Math.random()*900-450;
+ b.animate([{transform:'translate(0,0) scale(.2)',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${t}deg)`,opacity:1,offset:.45,easing:'ease-in'},{transform:`translate(${x*1.15}px,${y+420}px) rotate(${t*2}deg)`,opacity:0}],{duration:2300+Math.random()*700,easing:'cubic-bezier(.1,.8,.4,1)',fill:'forwards'}).finished.then(()=>b.remove());
+}};
+// schermo intero dove il telefono lo permette; altrimenti si prosegue normalmente
+const full=async()=>{try{const r=document.documentElement;if(document.fullscreenElement||!r.requestFullscreen)return;await Promise.race([r.requestFullscreen({navigationUI:'hide'}),new Promise(k=>setTimeout(k,600))]);await new Promise(k=>setTimeout(k,150))}catch{}};
+const show=()=>{open.prepend(card);stage.classList.add('done');nome()};
+env.onclick=async()=>{
+ if(busy)return;busy=true;
+ await full();
+ if(calm.matches){show();busy=false;$('#again').focus({preventScroll:true});return}
+ closed.classList.add('go');
+ await go(seal,[{transform:'none',opacity:1},{transform:'scale(1.25) rotate(-12deg)',opacity:1,offset:.4},{transform:'scale(.5) rotate(40deg) translateY(120px)',opacity:0}],{duration:550});
+ await go(flap,[{transform:'rotateX(0)'},{transform:'rotateX(90deg)'}],{duration:280,easing:'ease-in'});
+ flap.style.zIndex=0;
+ await go(flap,[{transform:'rotateX(90deg)'},{transform:'rotateX(180deg)'}],{duration:280,easing:'ease-out'});
+ const drop=innerHeight*.42;
+ go(env,[{transform:'none'},{transform:`translateY(${drop}px)`}],{duration:1300});
+ await go(card,[{transform:'none'},{transform:`translateY(-${Math.max(0,card.offsetHeight-env.offsetHeight*.1)}px)`}],{duration:1300});
+ const a=card.getBoundingClientRect();
+ live.forEach(x=>x.cancel());live=[];
+ show();
+ const b=card.getBoundingClientRect();
+ burst();
+ card.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.3,1.5,.5,1)'});
+ $('nav').animate([{opacity:0},{opacity:1}],{duration:500,delay:500,fill:'backwards'});
+ $('#again').focus({preventScroll:true});busy=false;
+};
+$('#again').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});stage.classList.remove('done');closed.classList.remove('go');flap.style.zIndex='';slot.append(card);env.focus({preventScroll:true})};
+}
+</script>
+</body>
+</html>

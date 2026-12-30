@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Inviti personali di Bianca</title>
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Inviti Bianca">
+<meta name="theme-color" content="#1f2859">
+<link rel="apple-touch-icon" href="icona.png">
+<link rel="icon" href="icona.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#1f2859;color:#26306b;font:500 17px/1.45 Fredoka,system-ui,sans-serif;overflow-x:clip}
+main{max-width:620px;margin:auto;padding:24px 16px 48px;display:grid;gap:18px}
+header{text-align:center;color:#fff6df}
+header svg{width:150px;height:auto}
+h1{margin:6px 0 0;font:400 38px/1.05 'Berkshire Swash',Georgia,serif;color:#ffd466}
+section{background:#fff3d6;border-radius:18px;padding:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+textarea{width:100%;font:500 17px/1.4 Fredoka,system-ui,sans-serif;color:#26306b;background:#fff;border:2px solid #8b93bd;border-radius:12px;padding:10px 12px;min-height:48px}
+textarea{resize:vertical;display:block}
+p{margin:8px 0 0;font-size:15px}
+button,.b{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border:0;border-radius:22px;font:600 16px Fredoka,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#dfe3f7;color:#26306b}
+.main{background:#c42723;color:#fff}
+#add{width:100%;margin-top:12px;min-height:48px}
+:focus-visible{outline:3px solid #4a5aa8;outline-offset:2px}
+h2{margin:0;font-size:21px}
+ul{list-style:none;margin:0;padding:0}
+li{padding:14px 0;border-top:2px solid #ecd9a8}
+li:first-child{border:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.top b{font-size:20px;overflow-wrap:anywhere}
+.top label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;font-size:15px;flex:none}
+.top input{width:22px;height:22px;accent-color:#c42723}
+.row{display:flex;flex-wrap:wrap;gap:7px}.row>*{padding:0 11px;font-size:15px}
+#where{color:#c9d0f5;text-align:center;margin:0}
+#msg{min-height:1.4em;color:#fff6df;text-align:center;margin:0}
+.warn{color:#a11c1c;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" rx="14" fill="#d62f2a"/><path d="M4 197L122 101a44 44 0 0 1 56 0L296 197q-3 3-8 3H12q-5 0-8-3z" fill="#ea4a40"/><path d="M12 0H288Q306 4 294 16L166 112Q150 124 134 112L6 16Q-6 4 12 0z" fill="#a11c1c"/><circle cx="150" cy="108" r="34" fill="#ffd466"/><path d="M129 123l-5-29 15 11 11-19 11 19 15-11-5 29z" fill="#c42723"/></svg>
+<h1>Inviti personali</h1>
+</header>
+<section>
+<label for="names">Nomi dei bambini</label>
+<textarea id="names" rows="3" placeholder="Uno per riga"></textarea>
+<button id="add" class="main" type="button">Crea gli inviti</button>
+</section>
+<section id="box" hidden><h2 id="count"></h2><ul id="list"></ul><button id="copy" type="button">Copia tutta la lista</button></section>
+<p id="msg" role="status"></p>
+<p id="where">Carico la lista…</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),K='inviti-bianca',BASE='https://brasso89.github.io/compleanno/';
+let st={names:'',q:{}},drawn='';
+const id=()=>'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+try{const o=JSON.parse(localStorage.getItem(K));if(o){st.names=o.names||'';st.q=o.q||{};
+ if(Array.isArray(o.kids))o.kids.forEach((k,i)=>{st.q[id()]={n:String(k.n),sent:!!k.sent,t:Date.now()+i}})}}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));return true}catch{return false}};
+const same=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase();
+const kids=()=>Object.entries(st.q).filter(([,k])=>k).map(([i,k])=>({...k,id:i})).sort((a,b)=>a.t-b.t);
+const say=t=>{$('msg').textContent=t},where=t=>{$('where').textContent=t};
+const put=(i,k)=>{if(k)st.q[i]=k;else delete st.q[i];if(!save())where('Attenzione: non riesco a salvare la lista.');draw()};
+const link=n=>BASE+'#per='+encodeURIComponent(n).replace(/[!'()*]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
+const text=n=>`C’è una lettera per ${n}! ✉️\nTocca il link e apri la busta:\n${link(n)}`;
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const draw=()=>{
+ const a=kids(),sig=JSON.stringify(a);if(sig===drawn)return;drawn=sig;
+ const f=document.activeElement?.id,s=a.filter(k=>k.sent).length;
+ $('box').hidden=!a.length;
+ $('count').textContent=`${a.length===1?'1 invito':a.length+' inviti'}, ${s===1?'1 mandato':s+' mandati'}`;
+ $('list').replaceChildren(...a.map(({id:i,...k})=>{
+  const c=el('input',{type:'checkbox',id:'s'+i,checked:!!k.sent,onchange(){put(i,{...k,sent:c.checked})}});
+  return el('li',{},el('div',{className:'top'},el('b',{textContent:k.n}),el('label',{htmlFor:'s'+i},c,'Mandato')),
+   el('div',{className:'row'},
+   el('a',{id:'w'+i,className:'b main',href:'https://wa.me/?text='+encodeURIComponent(text(k.n)),target:'_blank',rel:'noopener',textContent:'WhatsApp'}),
+   el('button',{id:'c'+i,type:'button',textContent:'Copia',async onclick(){try{await navigator.clipboard.writeText(text(k.n));say(`Messaggio per ${k.n} copiato: incollalo in chat.`)}catch{say('Copia non riuscita: usa il pulsante WhatsApp.')}}}),
+   el('a',{id:'p'+i,className:'b',href:link(k.n),target:'_blank',rel:'noopener',textContent:'Prova'}),
+   el('button',{id:'t'+i,type:'button',textContent:'Togli',ariaLabel:'Togli '+k.n,onclick(){put(i,null);say(`${k.n} tolto dalla lista.`);$('msg').append(' ',el('button',{type:'button',textContent:'Annulla',onclick(){put(i,k);say('')}}))}})))}));
+ if(f)$(f)?.focus({preventScroll:true})};
+$('names').value=st.names;
+$('names').oninput=e=>{st.names=e.target.value;save()};
+$('add').onclick=()=>{
+ const v=st.names.split(/[\n,;]+/).map(x=>x.replace(/\s+/g,' ').trim().slice(0,40)).filter(Boolean);
+ if(!v.length){say('Scrivi almeno un nome.');$('names').focus();return}
+ let a=0,d=[];for(const x of v){const sent=/✓$/.test(x),n=x.replace(/\s*✓$/,'');if(!n)continue;if(kids().some(k=>same(k.n,n)))d.push(n);else{st.q[id()]={n,sent,t:Date.now()+a};a++}}
+ st.names='';$('names').value='';save();draw();
+ say((a===1?'Aggiunto 1 invito.':`Aggiunti ${a} inviti.`)+(d.length?` Già in lista: ${d.join(', ')}.`:''))};
+save();draw();
+// la lista vive solo nel browser di questo telefono
+where(save()?'Lista salvata su questo telefono.':'Attenzione: questo browser non salva la lista. Disattiva la navigazione privata.');
+navigator.storage?.persist?.().catch(()=>{});
+addEventListener('storage',e=>{if(e.key===K&&e.newValue){try{st={...st,...JSON.parse(e.newValue)};draw()}catch{}}});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(kids().map(k=>k.n+(k.sent?' ✓':'')).join('\n'));say('Lista copiata: incollala in una nota per tenerne una copia.')}catch{say('Copia non riuscita.')}};
+}
+</script>
+</body>
+</html>
