@@ -37,6 +37,11 @@ li:first-child{border:0}
 .top label{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;font-size:15px;flex:none}
 .top input{width:22px;height:22px;accent-color:#c42723}
 .row{display:flex;flex-wrap:wrap;gap:7px}.row>*{padding:0 11px;font-size:15px}
+#sum{margin:4px 0 6px;font-weight:600}
+.rsp{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.rsp button{border:2px solid #8b93bd;border-radius:12px;background:#fff;font-size:15px;padding:0 8px}
+.rsp .si[aria-pressed=true]{background:#1c7347;border-color:#1c7347;color:#fff}
+.rsp .no[aria-pressed=true]{background:#5b6076;border-color:#5b6076;color:#fff}
 #where{color:#c9d0f5;text-align:center;margin:0}
 #msg{min-height:1.4em;color:#fff6df;text-align:center;margin:0}
 .warn{color:#a11c1c;font-weight:600}
@@ -53,7 +58,7 @@ li:first-child{border:0}
 <textarea id="names" rows="3" placeholder="Uno per riga"></textarea>
 <button id="add" class="main" type="button">Crea gli inviti</button>
 </section>
-<section id="box" hidden><h2 id="count"></h2><ul id="list"></ul><button id="copy" type="button">Copia tutta la lista</button></section>
+<section id="box" hidden><h2 id="count"></h2><p id="sum"></p><ul id="list"></ul><button id="copy" type="button">Copia tutta la lista</button></section>
 <p id="msg" role="status"></p>
 <p id="where">Carico la lista…</p>
 </main>
@@ -77,21 +82,26 @@ const draw=()=>{
  const f=document.activeElement?.id,s=a.filter(k=>k.sent).length;
  $('box').hidden=!a.length;
  $('count').textContent=`${a.length===1?'1 invito':a.length+' inviti'}, ${s===1?'1 mandato':s+' mandati'}`;
+ const v=a.filter(k=>k.r==='si').length,x=a.filter(k=>k.r==='no').length;
+ $('sum').textContent=`${v===1?'1 viene':v+' vengono'}, ${x===1?'1 non viene':x+' non vengono'}, ${a.length-v-x} senza risposta`;
  $('list').replaceChildren(...a.map(({id:i,...k})=>{
   const c=el('input',{type:'checkbox',id:'s'+i,checked:!!k.sent,onchange(){put(i,{...k,sent:c.checked})}});
+  // risposta: un secondo tocco la annulla
+  const rsp=(r,t)=>{const on=k.r===r,e=el('button',{id:r+i,type:'button',className:r,textContent:(on?'✓ ':'')+t,onclick(){put(i,{...k,r:on?'':r})}});e.setAttribute('aria-pressed',on);e.setAttribute('aria-label',`${k.n}: ${t}`);return e};
   return el('li',{},el('div',{className:'top'},el('b',{textContent:k.n}),el('label',{htmlFor:'s'+i},c,'Mandato')),
    el('div',{className:'row'},
    el('a',{id:'w'+i,className:'b main',href:'https://wa.me/?text='+encodeURIComponent(text(k.n)),target:'_blank',rel:'noopener',textContent:'WhatsApp'}),
    el('button',{id:'c'+i,type:'button',textContent:'Copia',async onclick(){try{await navigator.clipboard.writeText(text(k.n));say(`Messaggio per ${k.n} copiato: incollalo in chat.`)}catch{say('Copia non riuscita: usa il pulsante WhatsApp.')}}}),
    el('a',{id:'p'+i,className:'b',href:link(k.n),target:'_blank',rel:'noopener',textContent:'Prova'}),
-   el('button',{id:'t'+i,type:'button',textContent:'Togli',ariaLabel:'Togli '+k.n,onclick(){put(i,null);say(`${k.n} tolto dalla lista.`);$('msg').append(' ',el('button',{type:'button',textContent:'Annulla',onclick(){put(i,k);say('')}}))}})))}));
+   el('button',{id:'t'+i,type:'button',textContent:'Togli',ariaLabel:'Togli '+k.n,onclick(){put(i,null);say(`${k.n} tolto dalla lista.`);$('msg').append(' ',el('button',{type:'button',textContent:'Annulla',onclick(){put(i,k);say('')}}))}})),
+   el('div',{className:'rsp'},rsp('si','Viene'),rsp('no','Non viene')))}));
  if(f)$(f)?.focus({preventScroll:true})};
 $('names').value=st.names;
 $('names').oninput=e=>{st.names=e.target.value;save()};
 $('add').onclick=()=>{
  const v=st.names.split(/[\n,;]+/).map(x=>x.replace(/\s+/g,' ').trim().slice(0,40)).filter(Boolean);
  if(!v.length){say('Scrivi almeno un nome.');$('names').focus();return}
- let a=0,d=[];for(const x of v){const sent=/✓$/.test(x),n=x.replace(/\s*✓$/,'');if(!n)continue;if(kids().some(k=>same(k.n,n)))d.push(n);else{st.q[id()]={n,sent,t:Date.now()+a};a++}}
+ let a=0,d=[];for(const w of v){const m=w.match(/\s*\((non )?viene\)$/i),x=m?w.slice(0,m.index):w,r=m?(m[1]?'no':'si'):'',sent=/✓$/.test(x),n=x.replace(/\s*✓$/,'');if(!n)continue;if(kids().some(k=>same(k.n,n)))d.push(n);else{st.q[id()]={n,sent,r,t:Date.now()+a};a++}}
  st.names='';$('names').value='';save();draw();
  say((a===1?'Aggiunto 1 invito.':`Aggiunti ${a} inviti.`)+(d.length?` Già in lista: ${d.join(', ')}.`:''))};
 save();draw();
@@ -99,7 +109,7 @@ save();draw();
 where(save()?'Lista salvata su questo telefono.':'Attenzione: questo browser non salva la lista. Disattiva la navigazione privata.');
 navigator.storage?.persist?.().catch(()=>{});
 addEventListener('storage',e=>{if(e.key===K&&e.newValue){try{st={...st,...JSON.parse(e.newValue)};draw()}catch{}}});
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(kids().map(k=>k.n+(k.sent?' ✓':'')).join('\n'));say('Lista copiata: incollala in una nota per tenerne una copia.')}catch{say('Copia non riuscita.')}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(kids().map(k=>k.n+(k.sent?' ✓':'')+(k.r==='si'?' (viene)':k.r==='no'?' (non viene)':'')).join('\n'));say('Lista copiata: incollala in una nota per tenerne una copia.')}catch{say('Copia non riuscita.')}};
 }
 </script>
 </body>
